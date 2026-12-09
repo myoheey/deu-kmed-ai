@@ -1,7 +1,7 @@
 // 공통: 메뉴, 복사, 토스트, 저장
 const PAGES = [
   ["index.html", "홈"],
-  ["parts.html", "실습 1 · PARTS"],
+  ["parts.html", "실습 1 · 프롬프트"],
   ["verify.html", "검증 체크"],
   ["canvas.html", "실습 2 · Canvas"],
   ["skill.html", "실습 3 · 스킬"],
