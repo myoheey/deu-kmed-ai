@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>검증 체크 · AI 응답 4가지 기준</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">실습 1 이어서</span>
+  <h1>AI 응답 검증 체크</h1>
+  <p class="lead">Gemini가 자신 있게 말해도 확인합니다. 문항 하나씩 체크해 보세요.</p>
+
+  <div class="card">
+    <div class="check"><input type="checkbox" class="ck"><div><div class="t">정확성 · 사실과 맞는가</div>약재 분류 · 성미 · 귀경 · 처방 구성 · 경혈 위치를 교과서와 대조했다</div></div>
+    <div class="check"><input type="checkbox" class="ck"><div><div class="t">완전성 · 빠진 내용은 없는가</div>중요한 예외 · 조건 · 금기가 생략되지 않았다</div></div>
+    <div class="check"><input type="checkbox" class="ck"><div><div class="t">근거 · 출처를 확인할 수 있는가</div>원전 · 교재 · 강의자료의 해당 부분을 찾아 확인했다</div></div>
+    <div class="check"><input type="checkbox" class="ck"><div><div class="t">편향 · 한쪽으로 치우쳤는가</div>특정 관점만 제시하거나 고정관념이 섞이지 않았다</div></div>
+    <div class="check"><input type="checkbox" class="ck"><div><div class="t">난이도 · 대상에 맞는가</div>정한 학년 · 단원 수준에 맞고, 정답이 하나로 분명하다</div></div>
+    <div class="meter"><i id="bar"></i></div>
+    <p style="margin-top:8px;color:var(--mute)" id="msg">0 / 5 확인</p>
+    <div class="btns"><button class="ghost mini" id="reset">다음 문항 · 초기화</button></div>
+  </div>
+
+  <h2>오류를 찾았다면 · 재질문 문장</h2>
+  <div class="prompt"><div class="h"><b>오류 지적</b><button class="ghost mini" data-copy="q1">복사</button></div><pre id="q1">○번 문항의 정답 해설에서 [틀린 내용]은 교과서와 다릅니다. 교과서에는 [올바른 내용]으로 되어 있습니다. 이 부분을 고쳐서 다시 정리해 줘.</pre></div>
+  <div class="prompt"><div class="h"><b>근거 요청</b><button class="ghost mini" data-copy="q2">복사</button></div><pre id="q2">각 문항의 정답 근거가 첨부한 강의자료의 어느 부분인지 표시해 줘. 강의자료에 없는 내용이면 [자료 밖]이라고 적어 줘.</pre></div>
+  <div class="prompt"><div class="h"><b>자기 점검</b><button class="ghost mini" data-copy="q3">복사</button></div><pre id="q3">방금 만든 문항을 다시 검토해서 사실 오류, 정답이 둘 이상일 수 있는 문항, 애매한 보기를 찾아 표로 알려 줘.</pre></div>
+
+  <div class="warn"><b>주의</b>Gemini의 자기 점검도 틀릴 수 있습니다. 최종 확인은 교재와 교수의 몫입니다.</div>
+  <div class="pager"><a class="btn ghost" href="parts.html">← 실습 1</a><a class="btn" href="canvas.html">실습 2 · Canvas →</a></div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+const cks = [...document.querySelectorAll(".ck")];
+function upd(){ const n = cks.filter(c=>c.checked).length; document.getElementById("bar").style.width = (n/cks.length*100)+"%"; document.getElementById("msg").textContent = n+" / "+cks.length+" 확인" + (n===cks.length?" — 이 문항은 사용해도 좋습니다":""); }
+cks.forEach(c=>c.addEventListener("change",upd));
+document.getElementById("reset").onclick=()=>{cks.forEach(c=>c.checked=false);upd();};
+</script>
+</body>
+</html>

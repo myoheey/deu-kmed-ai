@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 1 · PARTS 프롬프트 만들기</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">실습 1 · 20분</span>
+  <h1>PARTS 프롬프트 만들기</h1>
+  <p class="lead">다섯 칸을 채우면 아래에 프롬프트가 완성됩니다. 강의자료 PDF를 Gemini에 먼저 첨부한 뒤 붙여 넣으세요.</p>
+
+  <div class="btns" style="margin:0 0 6px">
+    <button class="ghost mini" id="fillExample">본초학 예시로 채우기</button>
+    <button class="ghost mini" id="clearAll">모두 지우기</button>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <label><span class="letter">P</span>Persona · 역할<small>Gemini에게 맡길 역할</small></label>
+      <input type="text" id="p" placeholder="예: 너는 한의과대학 본초학 담당 교수야">
+      <div class="chips" data-target="p">
+        <span class="chip">너는 한의과대학 ○○학 담당 교수야</span>
+        <span class="chip">너는 의학교육 평가 전문가야</span>
+        <span class="chip">너는 친절한 학습 조교야</span>
+      </div>
+
+      <label><span class="letter">A</span>Aim · 목표<small>무엇을 만들지</small></label>
+      <input type="text" id="a" placeholder="예: 해표약 단원 형성평가 문항을 만들어 줘">
+      <div class="chips" data-target="a">
+        <span class="chip">○○ 단원 형성평가 문항을 만들어 줘</span>
+        <span class="chip">강의자료 핵심 개념을 정리해 줘</span>
+        <span class="chip">학생용 복습 안내문을 써 줘</span>
+      </div>
+
+      <label><span class="letter">R</span>Recipients · 대상<small>누가 읽고 푸는지</small></label>
+      <input type="text" id="r" placeholder="예: 본과 1학년, 해표약을 처음 배운 학생">
+      <div class="chips" data-target="r">
+        <span class="chip">예과 2학년</span>
+        <span class="chip">본과 1학년, 이 단원을 처음 배운 학생</span>
+        <span class="chip">국시를 준비하는 본과 4학년</span>
+      </div>
+    </div>
+    <div class="card">
+      <label><span class="letter">T</span>Theme · 톤과 조건<small>범위 · 난이도 · 금지 사항</small></label>
+      <textarea id="t" placeholder="예: 첨부한 강의자료 범위 안에서, 난이도 중간"></textarea>
+      <div class="chips" data-target="t">
+        <span class="chip">첨부한 강의자료 범위 안에서만</span>
+        <span class="chip">난이도 중간</span>
+        <span class="chip">확실하지 않은 내용은 [확인 필요]로 표시</span>
+        <span class="chip">교재 밖 내용은 만들지 말 것</span>
+      </div>
+
+      <label><span class="letter">S</span>Structure · 형식<small>결과물의 모양</small></label>
+      <textarea id="s" placeholder="예: 객관식 5문항, 표로 문항 · 보기 · 정답 · 해설"></textarea>
+      <div class="chips" data-target="s">
+        <span class="chip">객관식 5문항</span>
+        <span class="chip">표로 문항 · 보기 · 정답 · 해설</span>
+        <span class="chip">해설에 근거가 된 강의자료 쪽수 표시</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>완성된 프롬프트</h2>
+  <div class="out empty" id="out">다섯 칸을 채우면 여기에 프롬프트가 만들어집니다.</div>
+  <div class="btns">
+    <button data-copy="out">프롬프트 복사</button>
+    <a class="btn ghost" href="https://gemini.google.com" target="_blank">Gemini 열기 ↗</a>
+  </div>
+
+  <h2>이어서 다듬기 · 후속 요청</h2>
+  <p>첫 답이 끝이 아닙니다. 아래 문장을 복사해 이어서 요청하세요.</p>
+  <div id="follow"></div>
+
+  <div class="band"><b>다음</b>문항이 나오면 <a href="verify.html">검증 체크</a>로 교과서와 대조하고, 응답 아래 공유 · 내보내기 → Docs로 저장합니다. 이 프롬프트는 실습 3 스킬에서 그대로 다시 씁니다.</div>
+  <div class="pager"><a class="btn ghost" href="index.html">← 홈</a><a class="btn" href="verify.html">검증 체크 →</a></div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+const F = ["p","a","r","t","s"];
+const EX = {p:"너는 한의과대학 본초학 담당 교수야", a:"해표약 단원 형성평가 문항을 만들어 줘", r:"본과 1학년, 해표약을 처음 배운 학생", t:"첨부한 강의자료 범위 안에서만, 난이도 중간. 확실하지 않은 내용은 [확인 필요]로 표시", s:"객관식 5문항, 표로 문항 · 보기 · 정답 · 해설"};
+const saved = store.get("parts", {});
+F.forEach(k => { const el = document.getElementById(k); el.value = saved[k] || ""; el.addEventListener("input", render); });
+document.querySelectorAll(".chips").forEach(c => c.addEventListener("click", e => {
+  if (!e.target.classList.contains("chip")) return;
+  const el = document.getElementById(c.dataset.target);
+  const v = e.target.textContent;
+  el.value = el.value ? (el.tagName === "TEXTAREA" ? el.value.replace(/[.,\s]*$/, "") + ", " + v : v) : v;
+  render();
+}));
+document.getElementById("fillExample").onclick = () => { F.forEach(k => document.getElementById(k).value = EX[k]); render(); };
+document.getElementById("clearAll").onclick = () => { F.forEach(k => document.getElementById(k).value = ""); render(); };
+function render() {
+  const v = {}; F.forEach(k => v[k] = document.getElementById(k).value.trim());
+  store.set("parts", v);
+  const out = document.getElementById("out");
+  if (!F.some(k => v[k])) { out.textContent = "다섯 칸을 채우면 여기에 프롬프트가 만들어집니다."; out.classList.add("empty"); return; }
+  const lines = [];
+  if (v.p) lines.push(v.p.replace(/[.\s]*$/, "") + ".");
+  if (v.a) lines.push(v.a.replace(/[.\s]*$/, "") + ".");
+  if (v.r) lines.push("대상: " + v.r);
+  if (v.t) lines.push("조건: " + v.t);
+  if (v.s) lines.push("형식: " + v.s);
+  out.textContent = lines.join("\n"); out.classList.remove("empty");
+}
+render();
+const FOLLOW = ["3번 문항을 더 어렵게 바꿔 줘", "오답 보기를 더 그럴듯하게 바꿔 줘", "해설에 근거가 된 강의자료 부분을 함께 적어 줘", "표로 다시 정리해 줘", "확실하지 않은 부분이 있으면 어디인지 표시해 줘"];
+document.getElementById("follow").innerHTML = FOLLOW.map((f,i) => `<div class="prompt"><div class="h"><b>${f}</b><button class="ghost mini" onclick="copyText(${JSON.stringify(f).replace(/"/g,'&quot;')})">복사</button></div></div>`).join("");
+</script>
+</body>
+</html>
