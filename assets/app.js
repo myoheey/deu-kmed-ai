@@ -3,7 +3,7 @@ const PAGES = [
   ["index.html", "홈"],
   ["parts.html", "실습 1 · 프롬프트"],
   ["verify.html", "검증 체크"],
-  ["canvas.html", "실습 2 · Canvas"],
+  ["canvas.html", "실습 2 · Deep Research"],
   ["skill.html", "실습 3 · 스킬"],
 ];
 (function buildHeader() {
