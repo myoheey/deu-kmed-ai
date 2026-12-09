@@ -1,6 +1,6 @@
 :root{
-  --blue:#1A73E8; --blue-d:#1558B0; --band:#E8F0FE; --green:#188038; --green-bg:#E6F4EA;
-  --ink:#1F1F1F; --body:#3C4043; --mute:#5F6368; --line:#DADCE0; --bg:#F8F9FA; --white:#fff;
+  --blue:#508172; --blue-d:#3E695C; --band:#E4EDE9; --green:#188038; --green-bg:#E6F4EA;
+  --ink:#1F1F1F; --body:#3C4043; --mute:#5F6368; --line:#DADCE0; --bg:#F3F3EF; --white:#fff;
   --radius:14px;
 }
 *{box-sizing:border-box}
@@ -26,7 +26,7 @@ h2{font-size:20px;color:var(--ink);margin:30px 0 12px}
 .card h3{margin:0 0 6px;color:var(--blue);font-size:17px}
 .card p{margin:0}
 a.card{text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
-a.card:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(26,115,232,.15)}
+a.card:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(80,129,114,.18)}
 .num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;align-items:center;justify-content:center;font-size:14px;margin-right:8px}
 .band{background:var(--band);border-radius:12px;padding:14px 18px;margin:18px 0}
 .band b{color:var(--blue);margin-right:8px}
