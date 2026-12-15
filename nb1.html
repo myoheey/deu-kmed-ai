@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2회차 실습 1 · 내 강의자료로 노트북 만들기</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">2회차 · 실습 1</span>
+  <h1>내 강의자료로 노트북 만들기</h1>
+  <p class="lead">자료를 넣고, 묻고, 출처를 확인합니다. 결과물: 내 자료만 근거로 답하는 단원 노트북 1개.</p>
+
+  <div class="grid g3">
+    <div class="card"><h3><span class="num">1</span>새 노트북</h3><p><a href="https://notebook.google.com" target="_blank">notebook.google.com</a> → 새 노트북 → 과목 · 단원명으로 이름</p></div>
+    <div class="card"><h3><span class="num">2</span>자료 추가</h3><p>강의자료 · 논문 2~3개 업로드 또는 Drive에서 선택</p></div>
+    <div class="card"><h3><span class="num">3</span>요약 확인</h3><p>자동 요약과 추천 질문 훑어보기</p></div>
+    <div class="card"><h3><span class="num">4</span>질문 · 출처</h3><p>질문 3개 → 답변의 출처 번호를 눌러 원문 위치 확인</p></div>
+    <div class="card"><h3><span class="num">5</span>메모로 저장</h3><p>쓸 만한 답변은 메모로 저장</p></div>
+    <div class="card"><h3>넣을 수 있는 자료</h3><p>PDF, Google Docs · Slides · Sheets, Word, PowerPoint, 웹 주소, YouTube 링크, 이미지, 강의 녹음</p></div>
+  </div>
+  <div class="band"><b>참고</b>Drive에서 가져온 자료는 원본이 바뀌면 노트북에도 반영됩니다.</div>
+
+  <h2>좋은 질문 4가지</h2>
+  <p>요약을 넘어 비교 · 연결 · 빈틈 · 학생 관점으로 묻습니다. 단원 · 주제를 넣으면 질문이 바뀝니다.</p>
+  <label>단원 · 주제 <small>예: 소음병, 해표약</small></label>
+  <input type="text" id="topic" placeholder="예: 소음병">
+  <div id="qs"></div>
+
+  <h2>노트북 안에서 자료 찾기</h2>
+  <p>소스 추가 → <b>웹에서 찾기</b>로 관련 자료를 찾아 바로 노트북에 넣을 수 있습니다.</p>
+  <div class="grid g2">
+    <div class="card"><h3>빠른 조사</h3><p>관련 웹 자료를 빠르게 훑어 추천<br>수업 배경 자료를 급히 찾을 때<br>고른 자료만 노트북에 추가</p></div>
+    <div class="card"><h3>Deep Research</h3><p>여러 출처를 조사해 보고서와 출처 목록 작성<br>연구 동향 · 논문 정리에 적합<br>보고서와 출처를 노트북 자료로 추가</p></div>
+  </div>
+  <div class="warn"><b>검증</b>웹에서 찾은 자료는 추가하기 전에 출처를 열어 믿을 만한지 확인합니다.</div>
+
+  <div class="pager"><a class="btn ghost" href="s2.html">← 2회차 홈</a><a class="btn" href="studio.html">실습 2 · 스튜디오 →</a></div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+const Q = [
+  ["비교", "자료끼리 비교", (t) => `두 자료의 ${t} 설명이 어떻게 다른지 표로 정리해 줘.`],
+  ["연결", "개념 사이 연결", (t) => `${t}에 나오는 개념들이 자료들 사이에서 어떻게 이어지는지 설명해 줘.`],
+  ["빈틈", "자료가 답하지 못하는 것", (t) => `이 자료들로 ${t}에 대해 설명되지 않는 부분은 무엇이야?`],
+  ["학생 관점", "헷갈릴 지점", (t) => `본과 1학년이 ${t}에서 가장 헷갈릴 부분과 그 이유는?`],
+];
+const topic = document.getElementById("topic");
+topic.value = store.get("nb1-topic", "");
+function render() {
+  const t = topic.value.trim() || "이 단원";
+  store.set("nb1-topic", topic.value);
+  document.getElementById("qs").innerHTML = Q.map(([k, d, f], i) =>
+    `<div class="prompt"><div class="h"><b>${k} <span class="tag">${d}</span></b><button class="ghost mini" data-copy="q${i}">복사</button></div><pre id="q${i}">${f(t)}</pre></div>`).join("");
+  bindCopyButtons();
+}
+topic.addEventListener("input", render); render();
+</script>
+</body>
+</html>

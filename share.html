@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2회차 실습 3 · 공유하고 스킬에 연결하기</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">2회차 · 실습 3</span>
+  <h1>공유하고 스킬에 연결하기</h1>
+  <p class="lead">동료와 노트북을 공유하고, 1회차에 만든 스킬에 노트북을 연결합니다. 결과물: 공유 설정을 마친 노트북 + 노트북을 아는 스킬.</p>
+
+  <div class="grid g3">
+    <div class="card"><h3><span class="num">1</span>공유</h3><p>강사 또는 동료를 <b>뷰어</b>로 노트북에 추가</p></div>
+    <div class="card"><h3><span class="num">2</span>확인</h3><p>받은 사람이 질문해 보고 보이는 범위 확인</p></div>
+    <div class="card"><h3><span class="num">3</span>스킬 열기</h3><p><a href="https://gemini.google.com" target="_blank">Gemini</a> → 설정 → 스킬 → 1회차 스킬 편집</p></div>
+    <div class="card"><h3><span class="num">4</span>노트북 연결</h3><p>참고 자료에 오늘 만든 노트북 추가</p></div>
+    <div class="card"><h3><span class="num">5</span>/로 테스트</h3><p>새 대화에서 /스킬이름 + 단원명</p></div>
+    <div class="card"><h3>안 보이면</h3><p>스킬에 노트북 추가가 보이지 않으면 PDF 첨부로 대신 — 메뉴는 당일 화면 기준</p></div>
+  </div>
+
+  <h2>스킬 테스트 문장</h2>
+  <label>스킬 이름 · 단원</label>
+  <div class="grid g2"><input type="text" id="sk" placeholder="스킬 이름 (예: 본초형성평가)"><input type="text" id="unit" placeholder="단원 (예: 해표약)"></div>
+  <div class="prompt"><div class="h"><b>새 대화에 입력</b><button class="ghost mini" data-copy="t1">복사</button></div><pre id="t1"></pre></div>
+  <div class="prompt"><div class="h"><b>노트북을 썼는지 확인</b><button class="ghost mini" data-copy="t2">복사</button></div><pre id="t2">방금 답변의 근거가 연결된 노트북의 어느 자료인지 자료 이름과 함께 알려 줘. 노트북에 없는 내용이 있으면 따로 표시해 줘.</pre></div>
+
+  <h2>노트북 공유 방법</h2>
+  <p>오른쪽 위 <b>공유</b> 버튼 — 소유자 · 편집자가 설정합니다.</p>
+  <table>
+    <tr><th style="width:150px">방법</th><th>내용</th></tr>
+    <tr><td>사람 지정</td><td>이메일로 추가하고 뷰어 또는 편집자 권한 선택</td></tr>
+    <tr><td>링크 공유</td><td>링크가 있는 사람이 열람. 외부 공유는 학교 설정에서 막혀 있을 수 있음</td></tr>
+    <tr><td>채팅 화면 링크</td><td>자료 목록을 숨긴 채팅 중심 화면으로 공유. 자료 접근을 완전히 막지는 않음</td></tr>
+    <tr><td>채팅 전용 공유</td><td>자료를 보거나 고칠 수 없는 공유는 AI Pro for Education 기능 — 라이선스 확인</td></tr>
+  </table>
+
+  <h2>원본 자료는 Drive 공유 설정으로 지키기</h2>
+  <p>노트북에 넣은 Drive 파일 자체의 공유도 함께 점검합니다.</p>
+  <div class="card" id="chk"></div>
+  <div class="meter"><i id="bar"></i></div>
+
+  <div class="band"><b>참고</b>공유 범위는 동의대 관리자 설정에 따라 다를 수 있습니다.</div>
+
+  <div class="pager"><a class="btn ghost" href="studio.html">← 실습 2 · 스튜디오</a><a class="btn" href="gpt.html">실습 4 · ChatGPT →</a></div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+const sk = document.getElementById("sk"), unit = document.getElementById("unit");
+sk.value = store.get("sh-sk", ""); unit.value = store.get("sh-unit", "");
+function r() {
+  store.set("sh-sk", sk.value); store.set("sh-unit", unit.value);
+  document.getElementById("t1").textContent = `/${sk.value.trim() || "스킬이름"} ${unit.value.trim() || "단원명"}`;
+}
+[sk, unit].forEach((e) => e.addEventListener("input", r)); r();
+
+const ITEMS = [
+  ["권한은 가장 낮게", "뷰어 · 댓글 작성자 · 편집자 중 필요한 만큼만. 편집자는 기본적으로 다른 사람을 추가할 수 있음"],
+  ["일반 액세스 확인", "기본은 「제한됨」, 학내 배포는 「동의대학교」, 「누구나」는 피하기"],
+  ["다운로드 방지", "공유 창 톱니바퀴 → 뷰어 · 댓글 작성자의 다운로드 · 인쇄 · 복사 옵션 해제"],
+  ["만료 설정", "이름 옆 권한 ▼ → 만료 추가, 1년 이내 날짜로 자동 회수"],
+];
+const st = store.get("sh-chk", {});
+function draw() {
+  document.getElementById("chk").innerHTML = ITEMS.map(([t, d], i) =>
+    `<label class="check" style="margin:0"><input type="checkbox" data-i="${i}" ${st[i] ? "checked" : ""}><div><div class="t">${t}</div><div>${d}</div></div></label>`).join("");
+  const n = ITEMS.filter((_, i) => st[i]).length;
+  document.getElementById("bar").style.width = (n / ITEMS.length * 100) + "%";
+}
+document.getElementById("chk").addEventListener("change", (e) => { st[e.target.dataset.i] = e.target.checked; store.set("sh-chk", st); draw(); });
+draw();
+</script>
+</body>
+</html>

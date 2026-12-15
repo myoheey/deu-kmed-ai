@@ -2,10 +2,20 @@
 
 동의대학교 한의과대학 교수 연수(Google AI 3회 과정) 실습 페이지.
 
-- 홈: 과정 안내와 오늘의 링크
-- 실습 1: PARTS 프롬프트 만들기
-- 검증 체크: AI 응답 4가지 기준
-- 실습 2: Canvas · Deep Research 요청문
-- 실습 3: 스킬 만들기 (SKILL.md 저장)
+- 과정 홈(index.html): 회차 선택, 바로 가기
+
+1회차 · Gemini (s1.html)
+- 실습 1: 3줄 프롬프트 · PARTS (parts.html)
+- 검증 체크 (verify.html)
+- 실습 2: Deep Research → Canvas (canvas.html)
+- 실습 3: 스킬 만들기 (skill.html)
+
+2회차 · Gemini Notebook · ChatGPT (s2.html)
+- 실습 1: 내 강의자료로 노트북 만들기 · 좋은 질문 4가지 (nb1.html)
+- 실습 2: 스튜디오 · 맞춤 설정 · 디자인 프롬프트 · 추천 확장 프로그램 (studio.html)
+- 실습 3: 공유하고 스킬에 연결하기 (share.html)
+- 실습 4: ChatGPT 프로젝트로 비교하기 · 비교 메모 (gpt.html)
+
+2회차 슬라이드는 s2.html의 SLIDE2_PUB에 웹 게시 주소를 넣으면 표시됩니다.
 
 에세이 대표 윤명희 · www.esay.co.kr

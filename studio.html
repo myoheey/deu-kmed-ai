@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2회차 실습 2 · 스튜디오로 학습 자료 만들기</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">2회차 · 실습 2</span>
+  <h1>스튜디오로 학생용 학습 자료 만들기</h1>
+  <p class="lead">모두 내가 넣은 자료만 근거로 만들어집니다. 결과물: 내 강의자료로 만든 학습 가이드 · 퀴즈 · 오디오 오버뷰.</p>
+
+  <div class="warn"><b>먼저 시작</b>오디오 오버뷰는 만드는 데 시간이 걸리니 가장 먼저 생성 버튼을 누르고, 기다리는 동안 나머지를 진행합니다.</div>
+
+  <div class="grid g3">
+    <div class="card"><h3><span class="num">1</span>오디오 먼저</h3><p>오디오 오버뷰 맞춤 설정에 아래 요청문 붙여 넣고 생성</p></div>
+    <div class="card"><h3><span class="num">2</span>학습 가이드</h3><p>보고서 → 학습 가이드 생성</p></div>
+    <div class="card"><h3><span class="num">3</span>퀴즈 · 카드</h3><p>퀴즈 또는 플래시카드 생성</p></div>
+    <div class="card"><h3><span class="num">4</span>마인드맵</h3><p>개념 구조 확인, 빠진 연결 찾기</p></div>
+    <div class="card"><h3><span class="num">5</span>검토</h3><p>오류 · 누락을 표시하고 수업에 쓸 것 고르기</p></div>
+    <div class="card"><h3>만들 수 있는 것</h3><p>오디오 · 동영상 오버뷰, 마인드맵, 보고서, 플래시카드 · 퀴즈, 인포그래픽, 슬라이드</p></div>
+  </div>
+
+  <h2>① 맞춤 설정 요청문 만들기</h2>
+  <p>생성 버튼 옆 <b>연필(맞춤 설정)</b>에 붙여 넣습니다. 같은 자료라도 대상과 초점을 바꾸면 다른 자료가 됩니다.</p>
+  <div class="grid g2">
+    <div>
+      <label>대상</label><input type="text" id="c_who" value="본과 1학년, 처음 배우는 학생">
+      <div class="chips" data-for="c_who"><span class="chip">본과 1학년, 처음 배우는 학생</span><span class="chip">본과 3학년, 임상 실습 전</span><span class="chip">동료 교수</span></div>
+      <label>초점</label><input type="text" id="c_focus" value="해표약의 분류 기준과 대표 약재 3개에 집중">
+    </div>
+    <div>
+      <label>길이 · 난이도</label><input type="text" id="c_len" value="짧게, 핵심만">
+      <div class="chips" data-for="c_len"><span class="chip">짧게, 핵심만</span><span class="chip">심화 · 임상 연결 포함</span></div>
+      <label>언어 · 말투</label><input type="text" id="c_tone" value="한국어로, 강의하듯 쉬운 말로">
+    </div>
+  </div>
+  <div class="prompt"><div class="h"><b>맞춤 설정 요청문</b><button class="ghost mini" data-copy="c_out">복사</button></div><pre id="c_out"></pre></div>
+
+  <h2>② 디자인 프롬프트 — 슬라이드 · 인포그래픽</h2>
+  <p>내용은 자료에서, 모양은 프롬프트로. 4가지만 적으면 결과가 훨씬 안정적입니다.</p>
+  <div class="grid g2">
+    <div>
+      <label>만들 것</label>
+      <select id="d_type"><option>슬라이드</option><option>인포그래픽</option></select>
+      <label>용도 · 대상</label><input type="text" id="d_use" value="본과 1학년 수업 도입용, 8장 이내">
+      <label>스타일</label><input type="text" id="d_style" value="깔끔한 플랫 일러스트, 흰 배경, 여백 넉넉히">
+      <div class="chips" data-for="d_style"><span class="chip">깔끔한 플랫 일러스트, 흰 배경, 여백 넉넉히</span><span class="chip">교과서 도해 스타일, 선이 분명한 그림</span><span class="chip">한지 질감 배경, 동양적 차분한 분위기</span><span class="chip">학회 발표용, 군더더기 없는 미니멀</span></div>
+    </div>
+    <div>
+      <label>색 · 글자</label><input type="text" id="d_color" value="남색 · 연두 2색, 큰 제목, 장마다 핵심 3줄 이하">
+      <div class="chips" data-for="d_color"><span class="chip">남색 · 연두 2색, 큰 제목, 장마다 핵심 3줄 이하</span><span class="chip">흑백 + 강조색 하나(주황), 글자 크게</span><span class="chip">파스텔 3색, 아이콘 위주, 문장 최소</span></div>
+      <label>구성</label><input type="text" id="d_flow" value="표지 → 핵심 개념 → 비교표 → 요약">
+      <div class="chips" data-for="d_flow"><span class="chip">표지 → 핵심 개념 → 비교표 → 요약</span><span class="chip">질문으로 시작 → 개념 3개 → 임상 사례 → 퀴즈</span><span class="chip">한 장 요약: 가운데 핵심, 둘레에 하위 개념</span></div>
+    </div>
+  </div>
+  <div class="prompt"><div class="h"><b>디자인 프롬프트</b><button class="ghost mini" data-copy="d_out">복사</button></div><pre id="d_out"></pre></div>
+
+  <div class="grid g2">
+    <div class="card"><h3>한 줄 요청</h3><p>「해표약 단원 슬라이드 만들어줘」<br>→ 기본 스타일, 글 많은 장이 생김<br>→ 분량 · 대상이 들쭉날쭉</p></div>
+    <div class="card"><h3>디자인 프롬프트</h3><p>용도 · 스타일 · 색 · 구성을 지정<br>→ 원하는 모양에 가깝게, 여러 번 만들어도 비슷한 결과</p></div>
+  </div>
+  <div class="band"><b>팁</b>잘 나온 프롬프트는 메모로 저장해 다음 노트북에서도 씁니다. 슬라이드는 만들기 전에 개요를 먼저 검토하는 옵션이 있으면 켜고 구성을 확인합니다.</div>
+
+  <h2>③ 추천 확장 프로그램 <span class="tag">2026년 12월 기준</span></h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Notebook Clipper</h3>
+      <p>웹 페이지 · PDF · 유튜브 · AI 대화(ChatGPT · Claude · Gemini) · 네이버 뉴스를 클릭 한 번에 노트북 자료로 보냅니다. 만든 슬라이드를 이미지로, 보고서를 Word로 내보내기도 지원합니다.</p>
+      <div class="btns"><a class="btn ghost" href="https://chromewebstore.google.com/detail/web-clipper-for-notebookl/ancgeemmgnlempppapnfkdpghghphgjb" target="_blank">Chrome 웹 스토어 ↗</a></div>
+    </div>
+    <div class="card">
+      <h3>BananaNL</h3>
+      <p>샘플을 보고 슬라이드 · 도해 스타일을 고르면 그 스타일이 프롬프트로 입력창에 들어갑니다. 자동으로 보내지 않으니 확인 후 전송합니다. 무료는 주 5회, 한국어 지원.</p>
+      <div class="btns"><a class="btn ghost" href="https://chromewebstore.google.com/detail/mjennffndagebhgcbeblffhgooohling" target="_blank">Chrome 웹 스토어 ↗</a></div>
+    </div>
+  </div>
+  <div class="warn"><b>주의</b>Google 공식 도구가 아닙니다. 학교 계정에서 설치가 막혀 있으면 개인 계정 · 개인 PC에서 써 보세요. 민감한 자료가 있는 페이지는 클리핑하지 않습니다.</div>
+
+  <div class="pager"><a class="btn ghost" href="nb1.html">← 실습 1 · 노트북</a><a class="btn" href="share.html">실습 3 · 공유 · 스킬 →</a></div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+const ids = ["c_who", "c_focus", "c_len", "c_tone", "d_type", "d_use", "d_style", "d_color", "d_flow"];
+ids.forEach((id) => { const v = store.get("st-" + id, null); if (v !== null) document.getElementById(id).value = v; });
+const val = (id) => document.getElementById(id).value.trim();
+function render() {
+  ids.forEach((id) => store.set("st-" + id, document.getElementById(id).value));
+  document.getElementById("c_out").textContent =
+`대상: ${val("c_who")}
+초점: ${val("c_focus")}
+길이 · 난이도: ${val("c_len")}
+언어 · 말투: ${val("c_tone")}`;
+  document.getElementById("d_out").textContent =
+`${val("d_type")}${val("d_type")==="인포그래픽"?"을":"를"} 만들어 줘.
+- 용도 · 대상: ${val("d_use")}
+- 스타일: ${val("d_style")}
+- 색 · 글자: ${val("d_color")}
+- 구성: ${val("d_flow")}
+- 내용은 노트북 자료에 있는 것만 사용하고, 한국어로 작성`;
+}
+ids.forEach((id) => document.getElementById(id).addEventListener("input", render));
+document.querySelectorAll(".chips[data-for]").forEach((box) => box.addEventListener("click", (e) => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  document.getElementById(box.dataset.for).value = c.textContent; render();
+}));
+render();
+</script>
+</body>
+</html>

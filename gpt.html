@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2회차 실습 4 · ChatGPT 프로젝트로 비교하기</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">2회차 · 실습 4</span>
+  <h1>ChatGPT 프로젝트로 비교하기</h1>
+  <p class="lead">같은 강의자료 · 같은 질문으로 Gemini Notebook과 ChatGPT를 비교합니다. 결과물: ChatGPT 프로젝트 + 두 도구 비교 메모.</p>
+
+  <h2>① 쓰기 전 설정 <span class="tag">ChatGPT 개인 계정</span></h2>
+  <p>프로필 → 설정 → 데이터 제어에서 확인합니다.</p>
+  <div class="card" id="chk"></div>
+  <div class="warn"><b>원칙</b>설정을 꺼도 환자 정보 · 학생 성적 · 미공개 연구 데이터는 넣지 않습니다.</div>
+
+  <h2>② 실습 순서</h2>
+  <div class="grid g3">
+    <div class="card"><h3><span class="num">1</span>새 프로젝트</h3><p><a href="https://chatgpt.com" target="_blank">chatgpt.com</a> → 사이드바 프로젝트 → 새 프로젝트, 과목명으로 이름</p></div>
+    <div class="card"><h3><span class="num">2</span>파일 추가</h3><p>실습 1에 넣은 강의자료 업로드 (무료는 파일 수 제한)</p></div>
+    <div class="card"><h3><span class="num">3</span>지침 입력</h3><p>프로젝트 설정 → 지침에 1회차 스킬 지침 붙여넣기</p></div>
+    <div class="card"><h3><span class="num">4</span>같은 질문</h3><p>실습 1의 질문을 그대로 입력 (아래에서 복사)</p></div>
+    <div class="card"><h3><span class="num">5</span>비교 메모</h3><p>근거 표시 · 정확도 · 말투를 Notebook 답변과 비교</p></div>
+    <div class="card"><h3>GPTs는?</h3><p>개인 계정은 새 GPTs를 만들 수 없고 종료 수순 — 프로젝트 지침으로 대신</p></div>
+  </div>
+
+  <div class="prompt"><div class="h"><b>근거 위치 요청 (ChatGPT에 함께 입력)</b><button class="ghost mini" data-copy="g1">복사</button></div><pre id="g1">답변할 때 프로젝트에 올린 파일 안의 내용만 사용하고, 각 내용이 어느 파일의 어느 부분에서 왔는지 표시해 줘. 파일에 없는 내용이면 [파일 밖]이라고 적어 줘.</pre></div>
+  <div id="qs"></div>
+
+  <h2>③ 비교 메모</h2>
+  <p>질문마다 두 도구의 답을 비교해 적습니다. 이 브라우저에 자동 저장되고, 아래 버튼으로 한 번에 복사할 수 있습니다.</p>
+  <table class="memo">
+    <tr><th style="width:120px">기준</th><th>Gemini Notebook</th><th>ChatGPT</th></tr>
+    <tr><td>근거 표시</td><td><textarea data-k="src_n" placeholder="출처 번호로 원문 위치 확인됨?"></textarea></td><td><textarea data-k="src_g" placeholder="파일 · 위치를 밝혔나?"></textarea></td></tr>
+    <tr><td>정확도</td><td><textarea data-k="acc_n" placeholder="강의자료와 다른 내용은?"></textarea></td><td><textarea data-k="acc_g" placeholder="자료 밖 내용이 섞였나?"></textarea></td></tr>
+    <tr><td>말투 · 형식</td><td><textarea data-k="tone_n"></textarea></td><td><textarea data-k="tone_g"></textarea></td></tr>
+    <tr><td>이럴 때 쓰겠다</td><td><textarea data-k="use_n"></textarea></td><td><textarea data-k="use_g"></textarea></td></tr>
+  </table>
+  <div class="btns"><button id="copyMemo">비교 메모 복사</button><button class="ghost" id="clearMemo">지우기</button></div>
+
+  <h2>어떤 도구를 언제 쓸까</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Gemini Notebook이 맞을 때</h3><p>내 자료 안에서만 답해야 할 때<br>출처 번호로 원문 위치 확인<br>학교 계정의 데이터 보호</p></div>
+    <div class="card"><h3>ChatGPT가 맞을 때</h3><p>자료 밖 배경지식까지 넓게 설명<br>문장 다듬기 · 형식 바꾸기<br>이미 쓰는 개인 작업 공간 활용</p></div>
+  </div>
+  <table style="margin-top:16px">
+    <tr><th style="width:130px">구분</th><th>Gemini · Notebook</th><th>ChatGPT</th></tr>
+    <tr><td>계정</td><td>동의대 Google 계정</td><td>개인 계정 (무료 · 유료)</td></tr>
+    <tr><td>자료 모아 쓰기</td><td>Notebook — 출처 번호로 원문 확인</td><td>프로젝트 — 파일 · 지침 · 대화 묶음</td></tr>
+    <tr><td>반복 지시 저장</td><td>스킬 (/스킬이름)</td><td>프로젝트 지침 (GPTs는 종료 수순)</td></tr>
+    <tr><td>조사 · 학습</td><td>Deep Research · 가이드 학습</td><td>심층 리서치 · 학습 모드</td></tr>
+    <tr><td>무료로 쓸 때</td><td>교육용 계정에 기본 포함</td><td>대화 무제한, 리서치 · 업로드는 횟수 제한</td></tr>
+    <tr><td>데이터 학습</td><td>교육용 계정: 학습에 쓰지 않음</td><td>개인 계정: 기본 켜짐 → 직접 끄기</td></tr>
+  </table>
+  <div class="band"><b>확인</b>ChatGPT 답변은 근거 위치가 덜 분명할 수 있습니다. 수치 · 인용은 원문과 대조합니다. 메뉴 · 한도는 2026년 12월 기준이며 당일 화면을 따릅니다.</div>
+
+  <div class="pager"><a class="btn ghost" href="share.html">← 실습 3 · 공유 · 스킬</a><a class="btn" href="s2.html">2회차 홈 →</a></div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+const ITEMS = [
+  ["학습 사용 끄기", "「모두를 위한 모델 개선」 끄기 — 개인 계정은 기본으로 켜져 있음"],
+  ["임시 채팅", "기록 · 메모리에 남기지 않을 대화는 임시 채팅으로"],
+  ["메모리 점검", "저장된 메모리 확인, 필요 없는 항목 삭제"],
+];
+const st = store.get("gp-chk", {});
+function draw() {
+  document.getElementById("chk").innerHTML = ITEMS.map(([t, d], i) =>
+    `<label class="check" style="margin:0"><input type="checkbox" data-i="${i}" ${st[i] ? "checked" : ""}><div><div class="t">${t}</div><div>${d}</div></div></label>`).join("");
+}
+document.getElementById("chk").addEventListener("change", (e) => { st[e.target.dataset.i] = e.target.checked; store.set("gp-chk", st); });
+draw();
+
+// 실습 1 단원을 이어받아 같은 질문 제공
+const t = (store.get("nb1-topic", "") || "").trim() || "이 단원";
+const Q = [
+  ["비교", `두 자료의 ${t} 설명이 어떻게 다른지 표로 정리해 줘.`],
+  ["빈틈", `이 자료들로 ${t}에 대해 설명되지 않는 부분은 무엇이야?`],
+  ["학생 관점", `본과 1학년이 ${t}에서 가장 헷갈릴 부분과 그 이유는?`],
+];
+document.getElementById("qs").innerHTML = Q.map(([k, q], i) =>
+  `<div class="prompt"><div class="h"><b>실습 1 질문 · ${k}</b><button class="ghost mini" data-copy="gq${i}">복사</button></div><pre id="gq${i}">${q}</pre></div>`).join("");
+
+const memo = store.get("gp-memo", {});
+const areas = document.querySelectorAll(".memo textarea");
+areas.forEach((a) => { a.value = memo[a.dataset.k] || ""; a.addEventListener("input", () => { memo[a.dataset.k] = a.value; store.set("gp-memo", memo); }); });
+const ROWS = [["근거 표시", "src"], ["정확도", "acc"], ["말투 · 형식", "tone"], ["이럴 때 쓰겠다", "use"]];
+document.getElementById("copyMemo").addEventListener("click", () => {
+  copyText("[Gemini Notebook vs ChatGPT 비교 메모]\n" + ROWS.map(([n, k]) =>
+    `■ ${n}\n- Notebook: ${memo[k + "_n"] || ""}\n- ChatGPT: ${memo[k + "_g"] || ""}`).join("\n"));
+});
+document.getElementById("clearMemo").addEventListener("click", () => {
+  areas.forEach((a) => { a.value = ""; memo[a.dataset.k] = ""; }); store.set("gp-memo", memo); toast("지웠습니다");
+});
+</script>
+</body>
+</html>
