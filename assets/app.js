@@ -14,6 +14,9 @@ const SESSIONS = [
     ["share.html", "실습 3 · 공유 · 스킬"],
     ["gpt.html", "실습 4 · ChatGPT"],
   ]},
+  { key: "3", title: "3회차 · 에이전트 · 수업 적용", home: "s3.html", pages: [
+    ["s3.html", "3회차 홈"],
+  ]},
 ];
 (function buildHeader() {
   const here = location.pathname.split("/").pop() || "index.html";

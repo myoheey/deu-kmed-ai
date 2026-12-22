@@ -72,3 +72,4 @@ header.top .sub .inner{padding:8px 20px}
 header.top .sub nav.menu a{font-size:14px;padding:6px 11px}
 .tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue);background:var(--band);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .memo td textarea{min-height:60px;font-size:14px}
+h2[id]{scroll-margin-top:130px}
