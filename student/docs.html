@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 2 Docs · 동의대 한의대 학생 특강</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">3회차 · 실습 2</span>
+  <h1>조별 공동 스터디 노트</h1>
+  <p class="lead">결과물: 조원이 함께 쓰고 검증한 스터디 노트 1개</p>
+<div class="grid g3"><div class="card"><h3><span class="num">1</span>새 문서</h3><p>조별 폴더에 「○조 스터디 노트」</p></div><div class="card"><h3><span class="num">2</span>내 칸 채우기</h3><p>1 · 2회차 정리 중 내 개념 하나 붙이기</p></div><div class="card"><h3><span class="num">3</span>댓글 질문</h3><p>조원 칸에 댓글로 질문 1개씩</p></div><div class="card"><h3><span class="num">4</span>제안 모드</h3><p>조원 칸 한 곳을 제안 모드로 고치기</p></div><div class="card"><h3><span class="num">5</span>버전 · 표기</h3><p>「1차 정리」 이름 붙이고 끝에 AI 사용 표기</p></div></div><h2>스터디 노트 틀</h2><div class="prompt"><div class="h"><b>문서에 붙여 넣기</b><button class="ghost mini" data-copy="w1">복사</button></div><pre id="w1">○조 스터디 노트
+
+[이름] 개념:
+- 핵심 내용:
+- 헷갈린 점:
+- 교재에서 확인한 쪽수:
+
+[이름] 개념:
+- 핵심 내용:
+- 헷갈린 점:
+- 교재에서 확인한 쪽수:</pre></div><h2>Docs 공동 편집 4가지</h2><table><tr><th>기능</th><th>방법</th></tr><tr><td>동시 편집</td><td>조원이 한 문서를 한꺼번에 작성, 커서 색으로 구분</td></tr><tr><td>댓글</td><td>텍스트 선택 → 댓글 추가, + 이메일로 조원 지정, 「할당」으로 할 일 맡기기</td></tr><tr><td>제안 모드</td><td>오른쪽 위 연필 아이콘 → 제안. 고친 내용이 색으로 남고 작성자가 수락 · 거부</td></tr><tr><td>버전 기록</td><td>오른쪽 위 시계 아이콘 → 이전 버전 보기 · 이름 지정 · 복원</td></tr></table><h2>AI 사용 표기 만들기</h2><p>과제마다 교수님 지침이 먼저입니다. 따로 없으면 이 형식으로 밝힙니다.</p><div class="card"><label for="w_tool">사용 도구<small>어떤 AI를 썼는지</small></label><input type="text" id="w_tool" placeholder="예: Gemini Notebook" value=""><div class="chips" data-for="w_tool"><button type="button" class="chip">Gemini</button><button type="button" class="chip">Gemini Notebook</button><button type="button" class="chip">Gemini · Gemini Notebook</button></div><label for="w_part">사용 부분<small>어디에 썼는지</small></label><input type="text" id="w_part" placeholder="예: 해표약 비교표 초안" value=""><label for="w_src">확인한 자료<small>무엇으로 검증했는지</small></label><input type="text" id="w_src" placeholder="예: 본초학 교재 ○○쪽" value=""></div><div class="prompt"><div class="h"><b>문서 끝에 붙여 넣기</b><button class="ghost mini" data-copy="w_out">복사</button></div><pre id="w_out"></pre></div><div class="warn"><b>원칙</b>AI 답의 정확성은 내 책임입니다. 실습 기록과 동기 정보는 넣지 않습니다.</div>
+</main>
+<script src="app.js"></script>
+<script>form(["w_tool","w_part","w_src"],v=>{$("w_out").textContent="[AI 사용 표기]\n- 사용 도구: "+(v.w_tool||"")+"\n- 사용 부분: "+(v.w_part||"")+"\n- 확인한 자료: "+(v.w_src||"");});</script>
+</body>
+</html>

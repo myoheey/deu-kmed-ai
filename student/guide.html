@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 2 가이드 학습 · 동의대 한의대 학생 특강</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">1회차 · 실습 2</span>
+  <h1>가이드 학습으로 개념 하나 공부하기</h1>
+  <p class="lead">결과물: 나의 헷갈린 점 3가지 정리 (실습 1 문서에 붙이기)</p>
+<div class="grid g3"><div class="card"><h3><span class="num">1</span>가이드 학습</h3><p>+ 메뉴 → 가이드 학습<br>(개인 계정은 도구 더보기 안)</p></div><div class="card"><h3><span class="num">2</span>노트 첨부</h3><p>강의노트 1개, 개인정보 · 스캔본 제외</p></div><div class="card"><h3><span class="num">3</span>개념 입력</h3><p>공부할 개념과 내 수준을 함께</p></div><div class="card"><h3><span class="num">4</span>직접 답하기</h3><p>Gemini 질문에 답하며 최소 3번 주고받기</p></div><div class="card"><h3><span class="num">5</span>정리 받기</h3><p>헷갈린 점 3가지 정리 요청</p></div></div><h2>시작 문장 만들기</h2><div class="card"><label for="g_topic">공부할 개념<small>헷갈리는 두 개념을 함께 써도 좋아요</small></label><input type="text" id="g_topic" placeholder="예: 소음병과 태음병의 차이" value=""><div class="chips" data-for="g_topic"><button type="button" class="chip">소음병과 태음병의 차이</button><button type="button" class="chip">발산풍한약과 발산풍열약의 차이</button><button type="button" class="chip">장부 상생 · 상극 관계</button></div><label for="g_level">내 수준<small>지금 아는 만큼</small></label><input type="text" id="g_level" placeholder="예: 이름만 들어 봤어" value=""><div class="chips" data-for="g_level"><button type="button" class="chip">이름만 들어 봤어</button><button type="button" class="chip">수업은 들었는데 구분이 안 돼</button><button type="button" class="chip">대략 알지만 설명은 못 하겠어</button></div></div><div class="prompt"><div class="h"><b>가이드 학습에 입력</b><button class="ghost mini" data-copy="g_out">복사</button></div><pre id="g_out"></pre></div><h2>공부하는 동안</h2><div class="prompt"><div class="h"><b>막힐 때</b><button class="ghost mini" data-copy="g1">복사</button></div><pre id="g1">답은 말하지 말고 힌트를 하나만 더 줘.</pre></div><div class="prompt"><div class="h"><b>내 말로 확인</b><button class="ghost mini" data-copy="g2">복사</button></div><pre id="g2">내가 이해한 대로 설명해 볼게. 틀린 부분만 짚어 줘: </pre></div><div class="prompt"><div class="h"><b>마지막 정리</b><button class="ghost mini" data-copy="g3">복사</button></div><pre id="g3">내가 헷갈린 점 3가지로 정리해 줘.</pre></div><h2>일반 대화와 무엇이 다를까</h2><div class="grid g2"><div class="card"><h3>일반 대화</h3><p>바로 정답 · 요약 제시<br>빠른 정리에 유리<br>과제 답을 그대로 받아 갈 위험</p></div><div class="card"><h3>가이드 학습</h3><p>수준을 묻는 질문부터 시작<br>단계별 힌트와 되묻기<br>예습 · 시험 전 개념 점검에 적합</p></div></div>
+</main>
+<script src="app.js"></script>
+<script>form(["g_topic","g_level"],v=>{$("g_out").textContent=(v.g_topic||"○○")+"를 공부하고 싶어. 내 수준: "+(v.g_level||"처음 배워")+".\n답을 바로 알려 주지 말고 질문으로 이끌어 줘.";});</script>
+</body>
+</html>

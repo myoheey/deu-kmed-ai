@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 4 학습 코치 스킬 · 동의대 한의대 학생 특강</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">1회차 · 실습 4</span>
+  <h1>나만의 학습 코치 스킬 만들기</h1>
+  <p class="lead">결과물: 단원명만 넣으면 퀴즈로 복습시켜 주는 나만의 스킬</p>
+<div class="grid g3"><div class="card"><h3><span class="num">1</span>스킬 페이지</h3><p>왼쪽 맞춤설정 → 스킬 탭 → 만들기 ▼ → 수동으로 만들기</p></div><div class="card"><h3><span class="num">2</span>이름 · 설명</h3><p>언제 쓰는 스킬인지 구체적으로</p></div><div class="card"><h3><span class="num">3</span>요청 사항</h3><p>아래에서 만든 지침 붙여 넣기</p></div><div class="card"><h3><span class="num">4</span>파일 추가</h3><p>강의노트 PDF (교재 스캔본 제외)</p></div><div class="card"><h3><span class="num">5</span>@로 테스트</h3><p>새 대화에서 @스킬이름 + 단원명</p></div></div><h2>스킬 내용 만들기</h2><div class="btns" style="margin:0 0 12px"><button class="ghost mini" id="sx">본초학 예시로 채우기</button><button class="ghost mini" id="lp">실습 1 PARTS 불러오기</button></div><div class="grid g2"><div class="card"><label for="s_name">이름<small>무엇을 하는지 바로 알 수 있게</small></label><input type="text" id="s_name" placeholder="예: 본초학-복습-코치" value=""><label for="s_desc">설명<small>언제 써야 하는지</small></label><textarea id="s_desc" placeholder="예: 약재 이름이나 단원명을 주면 퀴즈로 복습할 때 사용"></textarea><label for="s_inst">지침<small>스킬 화면의 「요청 사항」 칸</small></label><textarea id="s_inst" placeholder="역할 · 대상 · 방식 · 범위 · 형식"></textarea></div><div><div class="prompt"><div class="h"><b>이름</b><button class="ghost mini" data-copy="o1">복사</button></div><pre id="o1"></pre></div><div class="prompt"><div class="h"><b>설명</b><button class="ghost mini" data-copy="o2">복사</button></div><pre id="o2"></pre></div><div class="prompt"><div class="h"><b>요청 사항</b><button class="ghost mini" data-copy="o3">복사</button></div><pre id="o3"></pre></div><div class="prompt"><div class="h"><b>테스트 문장</b><button class="ghost mini" data-copy="o4">복사</button></div><pre id="o4"></pre></div></div></div><h2>알아둘 점</h2><div class="grid g3"><div class="card"><h3>함께 못 쓰는 도구</h3><p>Canvas · Deep Research · 가이드 학습과 아직 함께 쓸 수 없음</p></div><div class="card"><h3>파일 · 공유</h3><p>참고 파일에 개인정보 넣지 않기, 공유는 보기 권한부터</p></div><div class="card"><h3>Gems</h3><p>스킬로 바뀌는 중이니 새로 만들 때는 스킬로</p></div></div><div class="band"><b>기준</b>2026년 12월 기준입니다. 메뉴와 제한은 당일 화면을 따르세요.</div>
+</main>
+<script src="app.js"></script>
+<script>
+const EX={s_name:"본초학-복습-코치",s_desc:"약재 이름이나 단원명을 주면 퀴즈로 복습할 때 사용",s_inst:"너는 한의대 본초학 복습 코치야.\n대상: 본과 1학년\n방식: 한 번에 한 문제씩 내고, 내가 답하기 전에는 정답을 알려 주지 않는다.\n범위: 첨부한 강의노트 안에서만 출제하고, 노트에 없는 내용은 [확인 필요]로 표시한다.\n형식: 문제 → 내 답 → 짧은 해설 → 다음 문제, 5문제가 끝나면 틀린 부분을 정리한다."};
+const F=Object.keys(EX);
+const run=form(F,v=>{$("o1").textContent=v.s_name||"—";$("o2").textContent=v.s_desc||"—";$("o3").textContent=v.s_inst||"—";$("o4").textContent="@"+(v.s_name||"스킬이름")+" 해표약";});
+$("sx").onclick=()=>{F.forEach(k=>$(k).value=EX[k]);run();};
+$("lp").onclick=()=>{const g=k=>(store.get(k,"")||"").trim();if(!["p","a","r","t","s"].some(g)){toast("실습 1에서 PARTS를 먼저 채워 주세요");return;}
+ $("s_inst").value=[g("p")&&g("p").replace(/[.\s]*$/,"")+".","내가 단원명을 주면 아래 기준으로 복습을 도와준다.",g("a")&&"목표: "+g("a"),g("r")&&"대상: "+g("r"),g("t")&&"조건: "+g("t"),g("s")&&"형식: "+g("s"),"한 번에 한 문제씩 내고, 정답을 먼저 알려 주지 않는다."].filter(Boolean).join("\n");run();toast("실습 1의 PARTS를 불러왔습니다");};
+</script>
+</body>
+</html>

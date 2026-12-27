@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 3 Slides · 동의대 한의대 학생 특강</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">3회차 · 실습 3</span>
+  <h1>한의학 개념 하나, 1분 발표</h1>
+  <p class="lead">결과물: 조별 1분 발표 슬라이드 1개</p>
+<div class="grid g4"><div class="card"><h3><span class="num">1</span>주제 고르기</h3><p>스터디 노트에서 조별로 개념 하나</p></div><div class="card"><h3><span class="num">2</span>슬라이드</h3><p>조별 폴더에 새 슬라이드, 조원마다 한 장</p></div><div class="card"><h3><span class="num">3</span>자료 넣기</h3><p>1 · 2회차 결과물 + 출처 · AI 표기</p></div><div class="card"><h3><span class="num">4</span>발표</h3><p>조별 1분 발표, 다른 조는 댓글 질문</p></div></div><h2>함께 만들기</h2><div class="grid g3"><div class="card"><h3>나눠 만들기</h3><p>슬라이드 하나에 조원이 동시 편집<br>내 장 제목에 이름 적기<br>댓글로 서로 피드백</p></div><div class="card"><h3>자료 넣기</h3><p>2회차 마인드맵 · 인포그래픽 이미지<br>Canvas 퀴즈 링크<br>출처와 AI 사용 표기</p></div><div class="card"><h3>발표 준비</h3><p>발표자 노트에 말할 내용<br>1분에 한 장<br>슬라이드쇼로 연습</p></div></div><h2>발표자 노트 쓰기</h2><div class="card"><label for="v_one">한 문장 핵심<small></small></label><input type="text" id="v_one" placeholder="예: 마황과 계지는 모두 발산풍한약이지만 쓰임이 다릅니다" value=""><label for="v_why">헷갈리는 이유 · 차이<small></small></label><textarea id="v_why" placeholder="예: 둘 다 땀을 내지만 …"></textarea><label for="v_chk">확인한 근거<small></small></label><input type="text" id="v_chk" placeholder="예: 본초학 교재 ○○쪽" value=""></div><div class="prompt"><div class="h"><b>발표자 노트에 붙여 넣기</b><button class="ghost mini" data-copy="v_out">복사</button></div><pre id="v_out"></pre></div><h2>발표 전 확인</h2><div class="card" data-checks="slides"><label class="check" style="margin:0"><input type="checkbox"><div><div class="t">교재와 대조했다</div><div style="font-weight:400"></div></div></label><label class="check" style="margin:0"><input type="checkbox"><div><div class="t">출처와 AI 사용 표기를 넣었다</div><div style="font-weight:400"></div></div></label><label class="check" style="margin:0"><input type="checkbox"><div><div class="t">슬라이드쇼로 한 번 연습했다</div><div style="font-weight:400"></div></div></label></div>
+</main>
+<script src="app.js"></script>
+<script>form(["v_one","v_why","v_chk"],v=>{$("v_out").textContent="핵심: "+(v.v_one||"")+"\n차이: "+(v.v_why||"")+"\n근거: "+(v.v_chk||"");});</script>
+</body>
+</html>

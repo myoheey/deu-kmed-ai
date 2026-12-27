@@ -21,4 +21,12 @@
 
 2회차 슬라이드는 s2.html의 SLIDE2_PUB에 웹 게시 주소를 넣으면 표시됩니다.
 
+## 학생 특강 (student/)
+
+학생용 3회 과정 페이지. 교수 연수 페이지와 메뉴 · 저장 내용이 분리되어 있음.
+- 1회차 Gemini: d1 · parts · guide · canvas · skill
+- 2회차 Gemini Notebook: d2 · notebook · cards · studio · share
+- 3회차 구글 기본 · 인증: d3 · drive · docs · slides · cert
+- 슬라이드는 student/app.js 맨 위 SLIDES에 웹 게시 주소를 넣으면 회차 홈에 표시됨
+
 에세이 대표 윤명희 · www.esay.co.kr

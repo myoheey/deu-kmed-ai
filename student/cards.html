@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 3 카드와 퀴즈 · 동의대 한의대 학생 특강</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">2회차 · 실습 3</span>
+  <h1>시험 대비 플래시카드 · 퀴즈</h1>
+  <p class="lead">결과물: 틀린 카드만 다시 푼 복습 기록 + 오류 카드 1개</p>
+<div class="grid g3"><div class="card"><h3><span class="num">1</span>카드 설정</h3><p>스튜디오 → 플래시카드 → 난이도 · 주제 입력</p></div><div class="card"><h3><span class="num">2</span>카드 풀기</h3><p>알고 있음 / 모름을 표시하며 넘기기</p></div><div class="card"><h3><span class="num">3</span>틀린 것만</h3><p>모름 카드만 다시 풀기</p></div><div class="card"><h3><span class="num">4</span>퀴즈 풀기</h3><p>스튜디오 → 퀴즈, 힌트 · 설명 활용</p></div><div class="card"><h3><span class="num">5</span>오류 찾기</h3><p>이상한 카드 1개를 찾아 교재로 확인</p></div></div><h2>주제 칸에 넣을 문장</h2><div class="card"><label for="k_topic">단원 · 주제<small></small></label><input type="text" id="k_topic" placeholder="예: 발산풍한약" value=""><div class="chips" data-for="k_topic"><button type="button" class="chip">발산풍한약</button><button type="button" class="chip">본초 성미 · 귀경</button><button type="button" class="chip">방제 구성</button></div></div><div class="prompt"><div class="h"><b>플래시카드</b><button class="ghost mini" data-copy="k1">복사</button></div><pre id="k1"></pre></div><div class="prompt"><div class="h"><b>퀴즈</b><button class="ghost mini" data-copy="k2">복사</button></div><pre id="k2"></pre></div><h2>오류 카드 기록</h2><div class="card"><label for="k_err">이상했던 카드 내용<small></small></label><textarea id="k_err" placeholder="예: 계지의 귀경에 폐가 빠져 있음"></textarea><label for="k_fix">교재에서 확인한 내용<small>쪽수도 함께</small></label><textarea id="k_fix" placeholder="예: 본초학 교재 ○○쪽, 심 · 폐 · 방광"></textarea></div><div class="prompt"><div class="h"><b>짝과 비교할 기록</b><button class="ghost mini" data-copy="k3">복사</button></div><pre id="k3"></pre></div><div class="band"><b>검증</b>카드와 해설도 AI가 만듭니다. 효능 · 용량은 반드시 교재와 대조하세요.</div>
+</main>
+<script src="app.js"></script>
+<script>form(["k_topic","k_err","k_fix"],v=>{const t=v.k_topic||"발산풍한약";$("k1").textContent=t+"의 핵심 내용 위주로, 서로 헷갈리기 쉬운 것끼리 묶어서 만들어 줘.";$("k2").textContent=t+"에서 헷갈리는 문제 위주로 만들어 줘.";$("k3").textContent="[오류 카드] "+(v.k_err||"(이상했던 내용)")+"\n[교재 확인] "+(v.k_fix||"(교재 내용 · 쪽수)");});</script>
+</body>
+</html>

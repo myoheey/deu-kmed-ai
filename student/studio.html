@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 4 스튜디오 · 동의대 한의대 학생 특강</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">2회차 · 실습 4</span>
+  <h1>시험 대비 자료 하나 고르기</h1>
+  <p class="lead">결과물: 내 시험 범위에 맞춘 스튜디오 자료 1개</p>
+<div class="grid g4"><div class="card"><h3><span class="num">1</span>하나 고르기</h3><p>마인드맵 · 학습 개요 · 오디오 요약 중</p></div><div class="card"><h3><span class="num">2</span>초점 지정</h3><p>요청 칸에 시험 범위 · 수준 입력</p></div><div class="card"><h3><span class="num">3</span>생성</h3><p>지금 생성 또는 나중에 생성</p></div><div class="card"><h3><span class="num">4</span>확인</h3><p>내용 한 곳을 교재와 대조</p></div></div><h2>초점 문장 만들기</h2><div class="card"><label for="u_range">시험 범위<small></small></label><input type="text" id="u_range" placeholder="예: 해표약 전체" value=""><div class="chips" data-for="u_range"><button type="button" class="chip">해표약 전체</button><button type="button" class="chip">청열약</button><button type="button" class="chip">상한론 태양병</button></div><label for="u_focus">초점<small></small></label><input type="text" id="u_focus" placeholder="예: 본과 1학년이 헷갈리는 부분 위주로" value="본과 1학년이 헷갈리는 부분 위주로"><div class="chips" data-for="u_focus"><button type="button" class="chip">본과 1학년이 헷갈리는 부분 위주로</button><button type="button" class="chip">서로 비슷한 개념 비교 위주로</button><button type="button" class="chip">시험 직전 요점만 짧게</button></div></div><div class="prompt"><div class="h"><b>요청 칸에 입력</b><button class="ghost mini" data-copy="u_out">복사</button></div><pre id="u_out"></pre></div><h2>스튜디오에서 만들 수 있는 것</h2><table><tr><th>자료</th><th>이럴 때</th><th>메모</th></tr><tr><td>오디오 오버뷰</td><td>이동 중 듣는 복습</td><td>심층 분석 · 요약 중 선택, 언어는 한국어</td></tr><tr><td>마인드맵</td><td>단원 전체 구조 보기</td><td>노드를 누르면 그 주제로 질문</td></tr><tr><td>보고서 · 학습 개요</td><td>시험 전 요점 정리</td><td>핵심 개념 · 퀴즈 · 용어 정리</td></tr><tr><td>플래시카드 · 퀴즈</td><td>암기 확인</td><td>실습 3에서 사용</td></tr><tr><td>영상 오버뷰</td><td>개념 설명 영상</td><td>만드는 데 오래 걸릴 수 있음</td></tr><tr><td>인포그래픽 · 슬라이드</td><td>한 장 요약 · 발표</td><td>슬라이드는 PDF · PPTX로 내려받기</td></tr></table><div class="band"><b>팁</b>오래 걸리는 자료는 「나중에 생성」으로 걸어 두고 다음 활동을 하세요. 마인드맵 이미지는 3회차 조별 발표에 쓸 수 있습니다.</div>
+</main>
+<script src="app.js"></script>
+<script>form(["u_range","u_focus"],v=>{$("u_out").textContent="범위: "+(v.u_range||"[시험 범위]")+"\n초점: "+(v.u_focus||"본과 1학년이 헷갈리는 부분 위주로")+"\n한국어로, 자료에 있는 내용만 사용해 줘.";});</script>
+</body>
+</html>

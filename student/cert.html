@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 4 Google 인증 · 동의대 한의대 학생 특강</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <span class="kicker">3회차 · 실습 4</span>
+  <h1>Gemini Certified Student 준비</h1>
+  <p class="lead">결과물: 나의 인증 준비 계획. Google for Education의 대학생용 Gemini 인증입니다.</p>
+<div class="grid g3"><div class="card"><h3>대상 · 비용</h3><p>만 18세 이상 대학생<br>응시료 무료<br>유효 기간 3년</p></div><div class="card"><h3>시험 형식</h3><p>온라인 객관식<br>시작하면 2시간 안에 완료<br>한국어 시험 제공</p></div><div class="card"><h3>결과</h3><p>합격하면 디지털 인증서<br>이력서 · 포트폴리오에 활용</p></div></div><h2>응시 방법</h2><div class="grid g4"><div class="card"><h3><span class="num">1</span>사이트 접속</h3><p><a href="https://educertifications.google/" target="_blank" rel="noopener">educertifications.google</a></p></div><div class="card"><h3><span class="num">2</span>로그인</h3><p>Sign in → Google 계정으로 로그인, Learning Center도 같은 이메일로</p></div><div class="card"><h3><span class="num">3</span>시험 선택</h3><p>Gemini Certified Student (University)</p></div><div class="card"><h3><span class="num">4</span>시험 시작</h3><p>등록 후 14일 안에 시작</p></div></div><div class="band"><b>참고</b>학교 계정으로 열리지 않으면 개인 Google 계정으로 합니다. 불합격하거나 14일 안에 시작하지 못하면 8일 뒤 다시 할 수 있습니다.</div><h2>① 자신 없는 영역 표시하기</h2><div class="card" id="dom"></div><h2>② 노트북으로 준비하기</h2><p>시험 가이드 PDF를 2회차 노트북에 소스로 넣고 플래시카드와 퀴즈로 점검합니다. 가이드는 영어이고, NotebookLM은 지금의 Gemini Notebook입니다.</p><div class="grid g2"><a class="card" href="https://services.google.com/fh/files/misc/geminicertunistudent.pdf" target="_blank" rel="noopener"><h3>시험 가이드 PDF ↗</h3><p>영역별 출제 범위</p></a><a class="card" href="https://support.google.com/googleforeducation/answer/16561655?hl=ko" target="_blank" rel="noopener"><h3>인증 FAQ ↗</h3><p>등록 · 재응시 안내</p></a></div><div class="prompt"><div class="h"><b>가이드 정리</b><button class="ghost mini" data-copy="x1">복사</button></div><pre id="x1">이 시험 가이드의 영역별 출제 범위를 한국어 표로 정리하고, 각 항목마다 짧은 설명을 붙여 줘.</pre></div><div class="prompt"><div class="h"><b>플래시카드 · 퀴즈 주제</b><button class="ghost mini" data-copy="x2">복사</button></div><pre id="x2"></pre></div><h2>③ 응시일 정하기</h2><div class="card"><div class="grid g2"><div><label for="x_reg">등록할 날</label><input type="date" id="x_reg" class="d"></div><div><label for="x_exam">응시할 날</label><input type="date" id="x_exam" class="d"></div></div><p id="x_msg" style="margin-top:12px"></p></div><h2>나의 인증 준비 계획</h2><div class="prompt"><div class="h"><b>계획 복사</b><button class="ghost mini" data-copy="x_out">복사</button></div><pre id="x_out"></pre></div><style>.d{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}</style>
+</main>
+<script src="app.js"></script>
+<script>
+const D=[["생성형 AI와 Gemini 이해","PARTS 프롬프트, 응답 검증, 학교 계정 데이터 보호 · 1회차"],["학생으로 Gemini 쓰기","자료 기반 답변, 퀴즈 · 오디오 오버뷰, 학습 계획 · 1 · 2회차"],["책임 있는 AI 사용","환각, 표절 예방, AI 사용 기록, 쓸 때와 안 쓸 때 · 3회차"]];
+const st=store.get("dom",{});
+$("dom").innerHTML=D.map(([a,b],i)=>`<label class="check" style="margin:0"><input type="checkbox" data-i="${i}" ${st[i]?"checked":""}><div><div class="t">${a}</div><div style="font-weight:400">${b}</div></div></label>`).join("");
+const fmt=d=>d?new Date(d+"T00:00:00").toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"}):"";
+const run=form(["x_reg","x_exam"],v=>{
+ const w=D.filter((_,i)=>st[i]).map(x=>x[0]);
+ $("x2").textContent=(w.length?w.join(", "):"시험 가이드 전체 영역")+" 위주로 만들어 줘.";
+ let m="등록할 날을 고르면 언제까지 시작해야 하는지 알려 드립니다.";
+ if(v.x_reg){const e=new Date(v.x_reg+"T00:00:00Z");e.setUTCDate(e.getUTCDate()+14);const last=e.toISOString().slice(0,10);m="등록 후 14일이 되는 날은 "+fmt(last)+"입니다. 그 전에 시작하세요.";
+  if(v.x_exam&&v.x_exam<v.x_reg)m="응시할 날이 등록할 날보다 빠릅니다.";else if(v.x_exam&&v.x_exam>=last)m="응시할 날이 너무 늦습니다. "+fmt(last)+" 전으로 잡아 주세요.";}
+ $("x_msg").textContent=m;
+ $("x_out").textContent="[Gemini 인증 준비 계획]\n- 자신 없는 영역: "+(w.join(", ")||"")+"\n- 준비 방법: 시험 가이드를 노트북에 넣고 플래시카드 · 퀴즈로 점검\n- 등록할 날: "+fmt(v.x_reg)+"\n- 응시할 날: "+fmt(v.x_exam);});
+$("dom").addEventListener("change",e=>{st[e.target.dataset.i]=e.target.checked;store.set("dom",st);run();});
+</script>
+</body>
+</html>
