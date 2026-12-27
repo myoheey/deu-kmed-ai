@@ -1,9 +1,10 @@
 // 학생 특강 공통: 슬라이드 주소, 메뉴, 이전/다음, 복사, 저장
-// 슬라이드를 웹에 게시한 뒤 …/pub 주소를 여기에만 넣으면 각 회차 홈에 표시됩니다.
+// 슬라이드 웹 게시 주소와 공개 시각(한국 시간). 시각을 바꾸려면 open 값만 고치면 됩니다.
+const P = "https://docs.google.com/presentation/d/e/";
 const SLIDES = {
-  "1": "",
-  "2": "",
-  "3": "",
+  "1": { url: P + "2PACX-1vRGqOHKinEnwCqWQLrT_yNVKHaZjmBrRwhxMog69hEM53ye93fNFBlET7PMAs9ifwhGSgqCd5ploPEW/pub", open: "2026-12-28T00:00:00+09:00" },
+  "2": { url: P + "2PACX-1vQ2iUfYrqFvBkQW1xgn31UV5ia1IjVeGAjRXqikv77n3hbo3pQE5YN8KlVwzukIVJ6U2jdyiLXeZCQP/pub", open: "2026-12-29T07:50:00+09:00" },
+  "3": { url: P + "2PACX-1vTQstMj15_mJsO291cNe2j-1_2PmGW-AnpiMhCyOrfj1KP3lMHkh00NgN3jo1W3ZQbF5IomMBzDkux5/pub", open: "2026-12-30T07:50:00+09:00" },
 };
 const SESSIONS = [
   { key: "1", title: "1회차 · Gemini", pages: [
@@ -43,8 +44,9 @@ const store = {
   }
   const box = $("slideBox");
   if (box) {
-    const u = SLIDES[box.dataset.s];
-    if (!u) box.innerHTML = '<p style="margin:8px">슬라이드는 강의 시간에 공개됩니다.</p>';
+    const { url: u, open } = SLIDES[box.dataset.s];
+    const when = new Date(open);
+    if (Date.now() < when) box.innerHTML = `<p style="margin:8px">슬라이드는 ${when.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short", hour: "numeric", minute: "2-digit" })}에 공개됩니다.</p>`;
     else {
       const b = u.replace(/\/pub.*$/, ""), q = "start=false&loop=false&delayms=3000";
       box.innerHTML = `<div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000"><iframe src="${b}/embed?${q}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen title="강의 슬라이드"></iframe></div><div class="btns"><a class="btn ghost" href="${b}/pub?${q}" target="_blank" rel="noopener">새 창에서 슬라이드 보기 ↗</a></div>`;

@@ -27,6 +27,6 @@
 - 1회차 Gemini: d1 · parts · guide · canvas · skill
 - 2회차 Gemini Notebook: d2 · notebook · cards · studio · share
 - 3회차 구글 기본 · 인증: d3 · drive · docs · slides · cert
-- 슬라이드는 student/app.js 맨 위 SLIDES에 웹 게시 주소를 넣으면 회차 홈에 표시됨
+- 슬라이드 주소와 공개 시각은 student/app.js 맨 위 SLIDES에서 관리 (2회차 12/29 07:50, 3회차 12/30 07:50 자동 공개)
 
 에세이 대표 윤명희 · www.esay.co.kr
